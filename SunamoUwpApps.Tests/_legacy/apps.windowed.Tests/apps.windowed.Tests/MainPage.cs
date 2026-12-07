@@ -20,11 +20,12 @@ namespace apps.windowed.Tests
     /// <summary>
     /// An empty page that can be used on its own or navigated to within a Frame.
     /// </summary>
-    public sealed partial class MainPage : Page
+    public sealed class MainPage : Page
     {
         public MainPage()
         {
-            this.InitializeComponent();
+            Background = (Brush)Application.Current.Resources["ApplicationPageBackgroundThemeBrush"];
+            Content = new Grid();
 
             StringSecurityHelperTests.SaveToFile();
         }

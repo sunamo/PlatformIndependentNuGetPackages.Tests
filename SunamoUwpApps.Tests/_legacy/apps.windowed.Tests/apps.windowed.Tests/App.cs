@@ -15,12 +15,12 @@ using Windows.UI.Xaml.Input;
 using Windows.UI.Xaml.Media;
 using Windows.UI.Xaml.Navigation;
 
-namespace App2
+namespace apps.windowed.Tests
 {
     /// <summary>
     /// Provides application-specific behavior to supplement the default Application class.
     /// </summary>
-    sealed partial class App : Application
+    sealed class App : Application
     {
         /// <summary>
         /// Initializes the singleton application object.  This is the first line of authored code
@@ -28,7 +28,6 @@ namespace App2
         /// </summary>
         public App()
         {
-            this.InitializeComponent();
             this.Suspending += OnSuspending;
         }
 
@@ -63,10 +62,7 @@ namespace App2
             {
                 if (rootFrame.Content == null)
                 {
-                    // When the navigation stack isn't restored navigate to the first page,
-                    // configuring the new page by passing required information as a navigation
-                    // parameter
-                    rootFrame.Navigate(typeof(MainPage), e.Arguments);
+                    rootFrame.Content = new MainPage();
                 }
                 // Ensure the current window is active
                 Window.Current.Activate();
@@ -95,6 +91,17 @@ namespace App2
             var deferral = e.SuspendingOperation.GetDeferral();
             //TODO: Save application state and stop any background activity
             deferral.Complete();
+        }
+    }
+
+    /// <summary>
+    /// Application entry point.
+    /// </summary>
+    public static class Program
+    {
+        private static void Main(string[] args)
+        {
+            Application.Start(parameters => new App());
         }
     }
 }
