@@ -20,7 +20,7 @@ namespace SunamoSecure.apps
     /// <summary>
     /// Provides application-specific behavior to supplement the default Application class.
     /// </summary>
-    sealed partial class App : Application
+    sealed class App : Application
     {
         /// <summary>
         /// Initializes the singleton application object.  This is the first line of authored code
@@ -28,7 +28,6 @@ namespace SunamoSecure.apps
         /// </summary>
         public App()
         {
-            this.InitializeComponent();
             this.Suspending += OnSuspending;
         }
 
@@ -97,6 +96,17 @@ namespace SunamoSecure.apps
             var deferral = e.SuspendingOperation.GetDeferral();
             //TODO: Save application state and stop any background activity
             deferral.Complete();
+        }
+    }
+
+    /// <summary>
+    /// Application entry point.
+    /// </summary>
+    public static class Program
+    {
+        private static void Main(string[] args)
+        {
+            Application.Start(parameters => new App());
         }
     }
 }
